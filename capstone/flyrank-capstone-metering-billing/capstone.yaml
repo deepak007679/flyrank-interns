@@ -1,0 +1,56 @@
+# FlyRank Backend Capstone Evaluator Manifest
+# Usage Metering & Billing Engine
+# Student: Deepak R
+
+version: "1.0"
+name: "flyrank-capstone-metering-billing"
+language: "python"
+framework: "fastapi"
+
+run: "uvicorn main:app --host 0.0.0.0 --port 8000"
+seed: "curl -s -X POST http://localhost:8000/seed"
+test: "python tests/test_probes.py"
+
+base_url: "http://localhost:8000"
+
+endpoints:
+  root:
+    path: "/"
+    method: "GET"
+    expected_status: 200
+
+  seed_tenants:
+    path: "/seed"
+    method: "POST"
+    expected_status: 200
+
+  generate_billable:
+    path: "/generate"
+    method: "POST"
+    headers:
+      X-API-Key: "free-tenant-key"
+      Idempotency-Key: "test-eval-idemp-001"
+    body:
+      prompt: "Audit database records"
+      fresh_input_tokens: 100
+      output_tokens: 50
+    expected_status: 200
+
+  usage_meter:
+    path: "/usage"
+    method: "GET"
+    headers:
+      X-API-Key: "free-tenant-key"
+    expected_status: 200
+
+  stripe_webhook:
+    path: "/webhooks/stripe"
+    method: "POST"
+    expected_status: 200
+
+probes:
+  probe_1: "test_probe_1_idempotency_key_deduplication"
+  probe_2: "test_probe_2_quota_boundary_honesty"
+  probe_3: "test_probe_3_stripe_webhook_plan_synchronization"
+  probe_4: "test_probe_4_webhook_signature_and_replay_deduplication"
+  probe_5: "test_probe_5_pinned_pricing_rules_and_cost_rollups"

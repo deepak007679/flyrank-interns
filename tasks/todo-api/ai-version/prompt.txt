@@ -1,0 +1,15 @@
+Containerize our Node.js Express Task CRUD API onto PostgreSQL using Docker and Docker Compose.
+
+Requirements:
+1. Use Node.js with Express and the 'pg' (node-postgres) driver.
+2. Connect to PostgreSQL using DATABASE_URL loaded from environment variables (.env), never hardcoding credentials.
+3. Create the 'tasks' table if it does not exist with columns: id (SERIAL PRIMARY KEY), title (TEXT NOT NULL), done (BOOLEAN NOT NULL DEFAULT FALSE).
+4. Seed 3 example tasks ('Buy milk', 'Walk the dog', 'Learn Express') only if the table is currently empty.
+5. Provide all 5 CRUD endpoints preserving identical behavior:
+   - GET /tasks: list all tasks
+   - GET /tasks/:id: return task or 404 { error: 'Task not found' }
+   - POST /tasks: validate title (400 if missing), insert task returning 201
+   - PUT /tasks/:id: update title/done, return 200, or 404 if not found
+   - DELETE /tasks/:id: delete task, return 204, or 404 if not found
+6. Always use parameterized query placeholders ($1, $2) to avoid SQL injection.
+7. Provide a Dockerfile and compose.yaml so that 'docker compose up' starts both the database and the API together with data persistence via a named volume.
